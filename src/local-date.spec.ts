@@ -100,6 +100,15 @@ describe('LocalDate', () => {
         expect(date.getDate()).toBe(25);
         expect(date.dateOfMonth).toBe(25);
 
+        const date3 = new LocalDate('2026-01-05');
+        expect(date3.valid).toBe(true);
+        expect(date3.getFullYear()).toBe(2026);
+        expect(date3.year).toBe(2026);
+        expect(date3.getMonth()).toBe(JSMonth.JANUARY);
+        expect(date3.month).toBe(Month.JANUARY);
+        expect(date3.getDate()).toBe(5);
+        expect(date3.dateOfMonth).toBe(5);
+
         const date2 = new LocalDate('2023-11-25T12:00:00Z');
         expect(date2.valid).toBe(true);
         expect(date2.getFullYear()).toBe(2023);

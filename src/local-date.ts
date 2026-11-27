@@ -160,7 +160,7 @@ export class LocalDate {
                 const [yyyy, mm, dd] = date.split('-').map(Number);
 
                 this._year = isPossibleYear(yyyy) ? yyyy : Number.NaN;
-                this._month = isPossibleMonth(mm) && isMonth(mm - 1) ? mm - 1 : Number.NaN;
+                this._month = isPossibleMonth(mm) && isMonth(mm) ? toJSMonth(mm) : Number.NaN;
                 this._dateOfMonth = isPossibleDay(dd) ? dd : Number.NaN;
 
                 // Strings are not resolved on overflow: a non-existing date (e.g. 2023-02-31) is invalid
